@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="pl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -343,13 +343,13 @@
 <div class="app">
   <header class="top">
     <div class="mark"><svg width="16" height="16" fill="#fff"><use href="#i-spark"/></svg></div>
-    <div class="brand"><b>Anime Denoise</b><span title="去除 GPT 风味噪点（包括但不限于鱼鳞状纹理、碎片化细节、碎片化阴影）">去除 GPT 风味噪点（包括但不限于鱼鳞状纹理、碎片化细节、碎片化阴影）</span></div>
+    <div class="brand"><b>Anime Denoise</b><span title="Usuwa z ilustracji GPT szum, łuskowate wzory oraz poszarpane detale i cienie.">Usuwa z ilustracji GPT szum, łuskowate wzory oraz poszarpane detale i cienie.</span></div>
     <div class="top-actions">
-      <span class="chip-dev" id="devChip" title="图片只在这台电脑上处理" hidden><i></i><span id="devName">本机处理</span></span>
-      <button class="tbtn" id="openOut" title="打开输出文件夹"><svg class="i"><use href="#i-folder"/></svg><span>输出文件夹</span></button>
-      <button class="tbtn" id="themeBtn" title="切换外观"><svg class="i"><use id="themeIcon" href="#i-auto"/></svg><span id="themeLabel">跟随系统</span></button>
-      <button class="tbtn" id="helpBtn" title="说明与快捷键（?）"><svg class="i"><use href="#i-help"/></svg><span>说明</span></button>
-      <button class="tbtn" id="quitBtn" title="结束工具"><svg class="i"><use href="#i-power"/></svg><span>结束</span></button>
+      <span class="chip-dev" id="devChip" title="Obrazy są przetwarzane na tym komputerze" hidden><i></i><span id="devName">Lokalnie</span></span>
+      <button class="tbtn" id="openOut" title="Otwórz folder wyników"><svg class="i"><use href="#i-folder"/></svg><span>Folder wyników</span></button>
+      <button class="tbtn" id="themeBtn" title="Zmień motyw"><svg class="i"><use id="themeIcon" href="#i-auto"/></svg><span id="themeLabel">Systemowy</span></button>
+      <button class="tbtn" id="helpBtn" title="Pomoc i skróty klawiaturowe (?)"><svg class="i"><use href="#i-help"/></svg><span>Pomoc</span></button>
+      <button class="tbtn" id="quitBtn" title="Zakończ pracę aplikacji"><svg class="i"><use href="#i-power"/></svg><span>Zakończ</span></button>
     </div>
   </header>
 
@@ -360,85 +360,85 @@
           <div class="thumb blank" id="fThumbBlank"><svg class="i"><use href="#i-image"/></svg></div>
           <img class="thumb" id="fThumb" alt="" hidden>
           <div class="meta">
-            <div class="name" id="fName">还没有图片</div>
-            <div class="dims num" id="fDims">拖进窗口，或按 Ctrl+O 选择</div>
+            <div class="name" id="fName">Brak obrazu</div>
+            <div class="dims num" id="fDims">Przeciągnij obraz do okna lub naciśnij Ctrl+O</div>
           </div>
         </div>
         <div class="status" id="fStatus" hidden><span class="dot"></span><span id="fStatusText"></span></div>
       </section>
 
       <section class="sec">
-        <div class="sec-head"><h2><svg class="i"><use href="#i-spark"/></svg>去噪强度</h2><span class="pill" id="paramPill">推荐</span></div>
-        <div class="presets" role="radiogroup" aria-label="去噪强度">
-          <button class="preset" role="radio" data-preset="gentle"><b>轻柔</b><small class="num">80% · 0.0006</small></button>
-          <button class="preset" role="radio" data-preset="recommended"><b>推荐</b><small class="num">60% · 0.001</small></button>
-          <button class="preset" role="radio" data-preset="strong"><b>强力</b><small class="num">45% · 0.0018</small></button>
+        <div class="sec-head"><h2><svg class="i"><use href="#i-spark"/></svg>Siła odszumiania</h2><span class="pill" id="paramPill">Zalecane</span></div>
+        <div class="presets" role="radiogroup" aria-label="Siła odszumiania">
+          <button class="preset" role="radio" data-preset="gentle"><b>Łagodne</b><small class="num">80% · 0,0006</small></button>
+          <button class="preset" role="radio" data-preset="recommended"><b>Zalecane</b><small class="num">60% · 0,001</small></button>
+          <button class="preset" role="radio" data-preset="strong"><b>Mocne</b><small class="num">45% · 0,0018</small></button>
         </div>
         <p class="hint" id="presetHint"></p>
         <div class="tune" id="tune">
-          <div class="tune-head"><span>微调参数</span><button class="linkbtn" id="resetParams">恢复推荐</button></div>
+          <div class="tune-head"><span>Parametry</span><button class="linkbtn" id="resetParams">Przywróć zalecane</button></div>
           <div class="tune-body">
             <div class="field">
-              <div class="field-top"><span>预缩比例</span><output class="num" id="downOut"></output></div>
+              <div class="field-top"><span>Skala wstępna</span><output class="num" id="downOut"></output></div>
               <input type="range" id="down" min="10" max="100" step="5">
-              <div class="ends"><span>去噪更强</span><span>细节更多</span></div>
+              <div class="ends"><span>Silniejsze odszumianie</span><span>Więcej detali</span></div>
             </div>
             <div class="field">
-              <div class="field-top"><span>L0 平滑</span><output class="num" id="l0Out"></output></div>
+              <div class="field-top"><span>Wygładzanie L0</span><output class="num" id="l0Out"></output></div>
               <input type="range" id="l0" min="0" max="0.005" step="0.0001">
-              <div class="ends"><span>留住淡阴影</span><span>色块更干净</span></div>
+              <div class="ends"><span>Subtelniejsze cienie</span><span>Gładsze plamy koloru</span></div>
             </div>
           </div>
         </div>
       </section>
 
       <section class="sec">
-        <div class="sec-head"><h2><svg class="i"><use href="#i-shield"/></svg>局部保护</h2><span class="pill" id="protectPill">未使用</span></div>
-        <button class="btn wide" id="brushBtn"><svg class="i"><use href="#i-brush"/></svg><span id="brushBtnText">保护笔刷</span><kbd id="brushKbd">B</kbd></button>
+        <div class="sec-head"><h2><svg class="i"><use href="#i-shield"/></svg>Ochrona detali</h2><span class="pill" id="protectPill">Wyłączona</span></div>
+        <button class="btn wide" id="brushBtn"><svg class="i"><use href="#i-brush"/></svg><span id="brushBtnText">Pędzel ochronny</span><kbd id="brushKbd">B</kbd></button>
         <div class="row2">
-          <button class="btn" id="lassoBtn" title="磁性套索（L）：沿轮廓自动吸附，圈住的地方保持原图；再按 L 完成，Esc 放弃"><svg class="i"><use href="#i-lasso"/></svg><span id="lassoBtnText">磁性套索</span><kbd>L</kbd></button>
-          <button class="btn" id="invertBtn" title="反选（I）：保护区和去噪区互换"><svg class="i"><use href="#i-invert"/></svg>反选<kbd>I</kbd></button>
+          <button class="btn" id="lassoBtn" title="Lasso magnetyczne (L) przyciąga zaznaczenie do konturu. Wewnątrz zachowuje oryginał. Naciśnij L, aby zakończyć, lub Esc, aby anulować."><svg class="i"><use href="#i-lasso"/></svg><span id="lassoBtnText">Lasso magnetyczne</span><kbd>L</kbd></button>
+          <button class="btn" id="invertBtn" title="Odwróć maskę (I), aby zamienić obszary chronione z odszumianymi"><svg class="i"><use href="#i-invert"/></svg>Odwróć<kbd>I</kbd></button>
         </div>
-        <button class="btn wide" id="autoSelBtn" style="margin-top:6px" title="自动选中人物（A）：AI 识别画面里的二次元人物，填进保护区（只给背景去噪）；再按 I 反选就只给人物去噪"><svg class="i"><use href="#i-spark"/></svg><span id="autoSelText">自动选中人物</span><kbd>A</kbd></button>
-        <p class="hint">腮红排线、细纹理、小字被抹掉了？涂上去就按比例混回原图，边缘自动柔化，马上生效。只想去背景：点「自动选中人物」（二次元图）或用磁性套索圈住人物；只想去人物：选完再点反选。</p>
-        <div class="protect-sum" id="protectSum" hidden><span class="dot"></span><span id="protectSumText"></span><button class="linkbtn" id="clearMask">清除</button></div>
+        <button class="btn wide" id="autoSelBtn" style="margin-top:6px" title="Zaznacz postać (A), aby chronić ją podczas odszumiania tła. Naciśnij I, aby odszumić samą postać."><svg class="i"><use href="#i-spark"/></svg><span id="autoSelText">Zaznacz postać</span><kbd>A</kbd></button>
+        <p class="hint">Zniknęło kreskowanie rumieńców, faktura lub drobny napis? Pociągnij pędzlem, aby przywrócić szczegół z miękką krawędzią. Aby odszumić samo tło, wybierz „Zaznacz postać” lub obrysuj postać lassem. Odwróć maskę, aby odszumić samą postać.</p>
+        <div class="protect-sum" id="protectSum" hidden><span class="dot"></span><span id="protectSumText"></span><button class="linkbtn" id="clearMask">Wyczyść</button></div>
       </section>
 
       <section class="sec">
-        <div class="sec-head"><h2><svg class="i"><use href="#i-pen"/></svg>上色修补</h2><span class="pill" id="paintPill">未使用</span></div>
-        <button class="btn wide" id="paintBtn" title="上色笔（P）：直接用颜色补；按住 Alt 或 Ctrl 单击取色"><svg class="i"><use href="#i-pen"/></svg><span id="paintBtnText">上色笔</span><kbd>P</kbd></button>
-        <p class="hint">眼睛高光里的黑点、被抹掉的细线这类小地方，直接用颜色补上。按住 Alt 或 Ctrl 单击取色（对比视图里点左边就取原图的颜色），[ ] 调大小，Shift + [ ] 调软硬，数字键调不透明度。</p>
-        <div class="protect-sum" id="paintSum" hidden><span class="dot" id="paintSumDot"></span><span>已上色，盖在结果最上层</span><button class="linkbtn" id="clearPaint">清除</button></div>
+        <div class="sec-head"><h2><svg class="i"><use href="#i-pen"/></svg>Retusz kolorem</h2><span class="pill" id="paintPill">Wyłączony</span></div>
+        <button class="btn wide" id="paintBtn" title="Pędzel do retuszu (P). Kliknij z Alt lub Ctrl, aby pobrać kolor."><svg class="i"><use href="#i-pen"/></svg><span id="paintBtnText">Pędzel do retuszu</span><kbd>P</kbd></button>
+        <p class="hint">Zamaluj kropkę w odblasku oka lub odtwórz cienką linię. Kliknij z Alt lub Ctrl, aby pobrać kolor. W widoku porównania możesz pobrać go z oryginału po lewej. Klawisze [ i ] zmieniają rozmiar, z Shift zmieniają twardość, a cyfry ustawiają krycie.</p>
+        <div class="protect-sum" id="paintSum" hidden><span class="dot" id="paintSumDot"></span><span>Retusz na wierzchu obrazu</span><button class="linkbtn" id="clearPaint">Wyczyść</button></div>
       </section>
     </div>
     <footer class="panel-foot">
       <div class="foot-row">
-        <button class="btn primary" id="dlBtn" disabled><svg class="i"><use href="#i-down"/></svg>下载 PNG</button>
-        <button class="btn icon" id="revealBtn" title="在文件夹中显示" disabled><svg class="i"><use href="#i-folder"/></svg></button>
+        <button class="btn primary" id="dlBtn" disabled><svg class="i"><use href="#i-down"/></svg>Pobierz PNG</button>
+        <button class="btn icon" id="revealBtn" title="Pokaż w folderze" disabled><svg class="i"><use href="#i-folder"/></svg></button>
       </div>
-      <div class="foot-note" id="footNote">结果也会自动保存到 outputs 文件夹</div>
+      <div class="foot-note" id="footNote">Wyniki zapisują się automatycznie w folderze outputs</div>
     </footer>
   </aside>
 
   <main class="work">
     <div class="toolbar">
       <div class="seg" id="viewSeg">
-        <button data-v="cmp" class="on" title="左右对比（1）">对比</button>
-        <button data-v="before" title="全屏原图（2；X 在原图 / 结果间切换）">原图</button>
-        <button data-v="after" title="全屏结果（3；X 在原图 / 结果间切换）">结果</button>
+        <button data-v="cmp" class="on" title="Porównanie obok siebie (1)">Porównanie</button>
+        <button data-v="before" title="Pokaż oryginał (2). X przełącza między oryginałem a wynikiem.">Oryginał</button>
+        <button data-v="after" title="Pokaż wynik (3). X przełącza między oryginałem a wynikiem.">Wynik</button>
       </div>
       <div class="seg" id="baseSeg" hidden>
-        <span class="lbl">左边</span>
-        <button data-b="orig" class="on">原图</button>
-        <button data-b="den">未保护结果</button>
+        <span class="lbl">Po lewej</span>
+        <button data-b="orig" class="on">Oryginał</button>
+        <button data-b="den">Bez ochrony</button>
       </div>
       <span class="tb-hint" id="viewHint"></span>
       <div class="zoom">
-        <button id="zOut" title="缩小">−</button>
+        <button id="zOut" title="Pomniejsz">−</button>
         <span class="pct num" id="zPct">—</span>
-        <button id="zIn" title="放大">+</button>
-        <button id="zFit" title="适合画面（F，双击）">适合</button>
-        <button id="z11" title="原始大小（0）">1:1</button>
+        <button id="zIn" title="Powiększ">+</button>
+        <button id="zFit" title="Dopasuj do okna (F lub dwuklik)">Dopasuj</button>
+        <button id="z11" title="Rozmiar rzeczywisty (0)">1:1</button>
       </div>
     </div>
 
@@ -447,37 +447,37 @@
       <div class="layer" id="Lb"><img id="imgB" alt=""></div>
       <div class="layer" id="La"><canvas id="cvA"></canvas><canvas id="cvP"></canvas></div>
       <div class="layer" id="Lm"><canvas id="cvM"></canvas></div>
-      <span class="tag l" id="tagL" hidden>原图</span><span class="tag r" id="tagR" hidden>结果</span>
-      <div class="divider" id="div" hidden><div class="knob" id="knob" tabindex="0" role="slider" aria-label="对比分割线" aria-valuemin="0" aria-valuemax="100"><svg class="i"><use href="#i-lr"/></svg></div></div>
+      <span class="tag l" id="tagL" hidden>Oryginał</span><span class="tag r" id="tagR" hidden>Wynik</span>
+      <div class="divider" id="div" hidden><div class="knob" id="knob" tabindex="0" role="slider" aria-label="Suwak porównania" aria-valuemin="0" aria-valuemax="100"><svg class="i"><use href="#i-lr"/></svg></div></div>
 
       <div class="floatbar" id="brushbar" hidden>
-        <div class="seg"><button data-t="brush" class="on" title="保护笔刷（B）：涂到的地方混回原图"><svg class="i"><use href="#i-brush"/></svg>保护</button><button data-t="erase" id="eraseBtn" title="橡皮（E，或右键拖动）"><svg class="i"><use href="#i-eraser"/></svg>橡皮</button><button data-t="lasso" title="磁性套索（L）：沿轮廓自动吸附，圈住的地方保持原图；按住 Alt 闭合或右键闭合 = 减去"><svg class="i"><use href="#i-lasso"/></svg>套索</button><button data-t="paint" title="上色笔（P）：直接用颜色补；按住 Alt 或 Ctrl 单击取色"><svg class="i"><use href="#i-pen"/></svg>上色</button></div>
+        <div class="seg"><button data-t="brush" class="on" title="Pędzel ochronny (B) przywraca oryginał w miejscu pociągnięcia"><svg class="i"><use href="#i-brush"/></svg>Ochrona</button><button data-t="erase" id="eraseBtn" title="Gumka (E lub przeciągnięcie prawym przyciskiem myszy)"><svg class="i"><use href="#i-eraser"/></svg>Gumka</button><button data-t="lasso" title="Lasso magnetyczne (L) przyciąga zaznaczenie do konturu i chroni jego wnętrze. Zamknij z Alt lub prawym przyciskiem, aby odjąć obszar."><svg class="i"><use href="#i-lasso"/></svg>Lasso</button><button data-t="paint" title="Pędzel do retuszu (P). Kliknij z Alt lub Ctrl, aby pobrać kolor."><svg class="i"><use href="#i-pen"/></svg>Maluj</button></div>
         <span class="sep"></span>
         <span class="fb-group" id="fbProtect">
-        <label class="fb-field" id="bSizeField" title="画笔大小，按原图像素（按住空格 + 滚轮，或 [ ]）">大小<input type="range" id="bSize" min="2" max="300" step="1"><output class="num" id="bSizeOut"></output></label>
-        <label class="fb-field" title="接下来这几笔混回原图的比例（颜色越深越强）；画过的地方再画会改成新比例；100% 就是完全不动">恢复原图<input type="range" id="bMix" min="0" max="100" step="5"><output class="num" id="bMixOut"></output></label>
-        <label class="fb-field" title="边缘渐变宽度；0 是硬边">柔边<input type="range" id="bFeather" min="0" max="150" step="2"><output class="num" id="bFeatherOut"></output></label>
+        <label class="fb-field" id="bSizeField" title="Rozmiar pędzla w pikselach oryginału (spacja + kółko myszy lub klawisze [ i ])">Rozmiar<input type="range" id="bSize" min="2" max="300" step="1"><output class="num" id="bSizeOut"></output></label>
+        <label class="fb-field" title="Udział oryginału w kolejnym pociągnięciu. Ponowne zamalowanie zmienia tę wartość. Przy 100% zachowujesz cały detal.">Udział oryginału<input type="range" id="bMix" min="0" max="100" step="5"><output class="num" id="bMixOut"></output></label>
+        <label class="fb-field" title="Szerokość przejścia na krawędzi maski. Przy 0 krawędź jest ostra.">Zmiękczenie<input type="range" id="bFeather" min="0" max="150" step="2"><output class="num" id="bFeatherOut"></output></label>
         </span>
         <span class="fb-group" id="fbPaint" hidden>
-        <label class="fb-field" title="颜色：点开选色；按住 Alt 或 Ctrl 在画面上单击取色">颜色<span class="swatch" id="pSwatch"><input type="color" id="pColor"></span></label>
-        <label class="fb-field" title="笔刷大小，按原图像素（[ ]，或按住空格 + 滚轮）">大小<input type="range" id="pSize" min="1" max="200" step="1"><output class="num" id="pSizeOut"></output></label>
-        <label class="fb-field" id="pHardField" title="软硬：100% 是硬边，越小边缘越柔（Shift + [ ]）">硬度<input type="range" id="pHard" min="0" max="100" step="5"><output class="num" id="pHardOut"></output></label>
-        <label class="fb-field" title="不透明度：这一笔最多盖住多少（数字键 1–9、0 = 10%–100%）">不透明<input type="range" id="pOpac" min="1" max="100" step="1"><output class="num" id="pOpacOut"></output></label>
-        <button class="ib txt" id="pPixel" title="像素笔：不抗锯齿，按整像素落笔，适合 1–3 px 的点修">像素</button>
+        <label class="fb-field" title="Kliknij próbkę, aby wybrać kolor, lub kliknij obraz z Alt albo Ctrl, aby go pobrać">Kolor<span class="swatch" id="pSwatch"><input type="color" id="pColor"></span></label>
+        <label class="fb-field" title="Rozmiar pędzla w pikselach oryginału ([ i ] lub spacja + kółko myszy)">Rozmiar<input type="range" id="pSize" min="1" max="200" step="1"><output class="num" id="pSizeOut"></output></label>
+        <label class="fb-field" id="pHardField" title="Przy 100% krawędź jest ostra. Zmniejsz twardość, aby ją zmiękczyć (Shift + [ lub ]).">Twardość<input type="range" id="pHard" min="0" max="100" step="5"><output class="num" id="pHardOut"></output></label>
+        <label class="fb-field" title="Krycie jednego pociągnięcia. Klawisze 1–9 ustawiają 10–90%, a 0 ustawia 100%.">Krycie<input type="range" id="pOpac" min="1" max="100" step="1"><output class="num" id="pOpacOut"></output></label>
+        <button class="ib txt" id="pPixel" title="Pędzel pikselowy bez wygładzania krawędzi, do poprawek rzędu 1–3 px">Piksel</button>
         </span>
         <span class="sep"></span>
-        <button class="ib" id="bUndo" title="撤销（Ctrl+Z）"><svg class="i"><use href="#i-undo"/></svg></button>
-        <button class="ib" id="bRedo" title="重做（Ctrl+Shift+Z）"><svg class="i"><use href="#i-redo"/></svg></button>
-        <button class="ib" id="bEye" title="涂完自动隐藏范围（点击改成一直显示）；按住 M 看全部涂抹"><svg class="i"><use id="bEyeIcon" href="#i-eye-auto"/></svg></button>
-        <button class="ib" id="bAuto" title="自动选中人物（A）：AI 识别人物，填进保护区"><svg class="i"><use href="#i-spark"/></svg></button>
-        <button class="ib" id="bInvert" title="反选（I）：保护区和去噪区互换（可撤销）"><svg class="i"><use href="#i-invert"/></svg></button>
-        <button class="ib" id="bClear" title="清除全部（可撤销）"><svg class="i"><use href="#i-trash"/></svg></button>
+        <button class="ib" id="bUndo" title="Cofnij (Ctrl+Z)"><svg class="i"><use href="#i-undo"/></svg></button>
+        <button class="ib" id="bRedo" title="Ponów (Ctrl+Shift+Z)"><svg class="i"><use href="#i-redo"/></svg></button>
+        <button class="ib" id="bEye" title="Maska znika po pociągnięciu. Kliknij, aby pokazywać ją stale. Przytrzymaj M, aby zobaczyć całą maskę."><svg class="i"><use id="bEyeIcon" href="#i-eye-auto"/></svg></button>
+        <button class="ib" id="bAuto" title="Zaznacz postać (A) i dodaj ją do maski ochronnej"><svg class="i"><use href="#i-spark"/></svg></button>
+        <button class="ib" id="bInvert" title="Odwróć maskę ochronną (I). Możesz cofnąć tę zmianę."><svg class="i"><use href="#i-invert"/></svg></button>
+        <button class="ib" id="bClear" title="Wyczyść wszystko (można cofnąć)"><svg class="i"><use href="#i-trash"/></svg></button>
         <span class="saved" id="bSaved"></span>
-        <button class="done-btn" id="bDone" title="完成涂抹（B 或 Esc）">完成</button>
+        <button class="done-btn" id="bDone" title="Zakończ malowanie maski (B lub Esc)">Gotowe</button>
       </div>
-      <div class="tip" id="brushTip" hidden>涂到的地方混回原图 · 右键拖动擦除 · 按住空格：拖动画面 / 滚轮调笔刷大小 · 按住 M 看全部涂抹</div>
+      <div class="tip" id="brushTip" hidden>Maluj, aby przywrócić oryginał. Prawy przycisk wymazuje. Przytrzymaj spację, aby przesunąć obraz lub zmienić rozmiar pędzla kółkiem myszy. Przytrzymaj M, aby zobaczyć maskę.</div>
 
-      <div class="progress" id="prog" hidden><div class="bar"></div><div class="pcard"><span class="spin"></span><span id="progText">去噪中</span><span class="t num" id="progTime"></span></div></div>
+      <div class="progress" id="prog" hidden><div class="bar"></div><div class="pcard"><span class="spin"></span><span id="progText">Odszumianie</span><span class="t num" id="progTime"></span></div></div>
       <svg class="lasso-svg" id="lassoSvg" hidden aria-hidden="true"><path class="ant-b" id="lzB"/><path class="ant-w" id="lzW"/><path class="anc" id="lzA"/><circle id="lzStart" r="4.5"/></svg>
       <div class="brush" id="brushCur" hidden></div>
       <div class="loupe" id="pickLoupe" hidden></div>
@@ -486,74 +486,74 @@
       <div class="empty" id="empty">
         <div class="empty-card">
           <div class="empty-icon"><svg class="i"><use href="#i-image"/></svg></div>
-          <h3>拖入图片开始去噪</h3>
-          <p>放进来就自动处理，可以一次放多张，也能 Ctrl+V 粘贴。</p>
-          <button class="btn primary" id="emptyPick"><svg class="i"><use href="#i-plus"/></svg>选择图片</button>
-          <small>PNG · JPEG · WebP · BMP · GIF · TIFF · AVIF · 图片只在这台电脑上处理</small>
+          <h3>Przeciągnij obraz, aby go odszumić</h3>
+          <p>Możesz dodać kilka obrazów naraz lub wkleić obraz skrótem Ctrl+V. Odszumianie rozpocznie się automatycznie.</p>
+          <button class="btn primary" id="emptyPick"><svg class="i"><use href="#i-plus"/></svg>Wybierz obrazy</button>
+          <small>PNG · JPEG · WebP · BMP · GIF · TIFF · AVIF · Przetwarzanie lokalne</small>
         </div>
       </div>
     </div>
 
     <div class="strip" id="strip">
-      <button class="sadd" id="stripAdd" title="添加图片（Ctrl+O）"><svg class="i"><use href="#i-plus"/></svg></button>
+      <button class="sadd" id="stripAdd" title="Dodaj obrazy (Ctrl+O)"><svg class="i"><use href="#i-plus"/></svg></button>
       <div id="stripItems" style="display:flex;gap:12px;align-items:center"></div>
       <span class="strip-note" id="stripNote"></span>
     </div>
   </main>
 </div>
 
-<div class="drop" id="dropOverlay" hidden><div>松开即可加入</div></div>
+<div class="drop" id="dropOverlay" hidden><div>Upuść, aby dodać</div></div>
 <div class="toasts" id="toasts"></div>
 <input type="file" id="fileInput" accept="image/*,.tif,.tiff,.tga,.avif,.jfif" multiple hidden>
 
 <dialog id="helpDlg">
   <div class="dlg">
-    <h3>结果是怎么来的</h3>
+    <h3>Jak powstaje wynik?</h3>
     <div class="formula">
-      <div class="fcard"><b>原图</b>永远不会被改动</div><div class="op">＋</div>
-      <div class="fcard"><b>去噪</b>按强度重算；松手就重跑，只改 L0 约 0.3 秒</div><div class="op">＋</div>
-      <div class="fcard"><b>局部保护 · 上色</b>涂到的地方混回原图；上色直接盖在最上层</div><div class="op">＝</div>
-      <div class="fcard last"><b>结果</b>看到的就是下载的，也自动存到 outputs</div>
+      <div class="fcard"><b>Oryginał</b>Plik źródłowy pozostaje bez zmian.</div><div class="op">+</div>
+      <div class="fcard"><b>Odszumianie</b>Puszczenie suwaka uruchamia przeliczanie. Sama zmiana L0 zajmuje ok. 0,3 s.</div><div class="op">+</div>
+      <div class="fcard"><b>Ochrona i retusz</b>Maska przywraca fragmenty oryginału, a retusz nakłada kolor na wierzch.</div><div class="op">=</div>
+      <div class="fcard last"><b>Wynik</b>Pobierasz obraz widoczny w podglądzie. Kopia trafia do folderu outputs.</div>
     </div>
-    <h4>快捷键</h4>
+    <h4>Skróty klawiaturowe</h4>
     <div class="keys">
-      <div><span>保护笔刷 / 橡皮</span><span><kbd>B</kbd> <kbd>E</kbd></span></div>
-      <div><span>上色笔</span><span><kbd>P</kbd></span></div>
-      <div><span>磁性套索</span><span><kbd>L</kbd></span></div>
-      <div><span>结束当前工具</span><span>再按一次 · <kbd>Esc</kbd></span></div>
-      <div><span>取色（上色时）</span><span>按住 <kbd>Alt</kbd> / <kbd>Ctrl</kbd> 单击</span></div>
-      <div><span>画笔大小</span><span><kbd>[</kbd> <kbd>]</kbd> · <kbd>空格</kbd>+滚轮</span></div>
-      <div><span>笔刷软硬（上色时）</span><span><kbd>Shift</kbd>+<kbd>[</kbd> <kbd>]</kbd></span></div>
-      <div><span>不透明度（上色时）</span><span><kbd>1</kbd>…<kbd>9</kbd> <kbd>0</kbd>，连按两位如 45%</span></div>
-      <div><span>从上一笔画直线</span><span><kbd>Shift</kbd>+单击</span></div>
-      <div><span>擦除当前这一层</span><span><kbd>E</kbd> · 右键拖动</span></div>
-      <div><span>对比 / 原图 / 结果</span><span><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></span></div>
-      <div><span>全屏原图 ↔ 结果</span><span><kbd>X</kbd></span></div>
-      <div><span>按住暂时看原图</span><span><kbd>Z</kbd></span></div>
-      <div><span>按住看全部保护区</span><span><kbd>M</kbd></span></div>
-      <div><span>缩放</span><span>滚轮 · <kbd>Ctrl</kbd>+<kbd>+</kbd> <kbd>-</kbd></span></div>
-      <div><span>适合画面 / 100%</span><span><kbd>F</kbd> <kbd>0</kbd> · <kbd>Ctrl</kbd>+<kbd>0</kbd> <kbd>1</kbd></span></div>
-      <div><span>拖动画面</span><span>按住 <kbd>空格</kbd> · 中键</span></div>
-      <div><span>上一张 / 下一张</span><span><kbd>←</kbd> <kbd>→</kbd></span></div>
-      <div><span>自动选中人物（AI，二次元图）</span><span><kbd>A</kbd></span></div>
-      <div><span>反选保护区</span><span><kbd>I</kbd> · <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd></span></div>
-      <div><span>套索闭合 / 删上个锚点</span><span><kbd>↵</kbd> <kbd>⌫</kbd></span></div>
-      <div><span>撤销 / 重做</span><span><kbd>Ctrl</kbd>+<kbd>Z</kbd> · <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> / <kbd>Y</kbd></span></div>
-      <div><span>下载 / 重新去噪</span><span><kbd>Ctrl</kbd>+<kbd>S</kbd> · <kbd>Ctrl</kbd>+<kbd>↵</kbd></span></div>
-      <div><span>添加 / 粘贴图片</span><span><kbd>Ctrl</kbd>+<kbd>O</kbd> · <kbd>Ctrl</kbd>+<kbd>V</kbd></span></div>
+      <div><span>Pędzel ochronny / gumka</span><span><kbd>B</kbd> <kbd>E</kbd></span></div>
+      <div><span>Pędzel do retuszu</span><span><kbd>P</kbd></span></div>
+      <div><span>Lasso magnetyczne</span><span><kbd>L</kbd></span></div>
+      <div><span>Zakończ pracę narzędziem</span><span>Ponownie ten sam klawisz lub <kbd>Esc</kbd></span></div>
+      <div><span>Pobierz kolor podczas retuszu</span><span>Przytrzymaj <kbd>Alt</kbd> / <kbd>Ctrl</kbd> i kliknij</span></div>
+      <div><span>Rozmiar pędzla</span><span><kbd>[</kbd> <kbd>]</kbd> · <kbd>Spacja</kbd> + kółko myszy</span></div>
+      <div><span>Twardość pędzla podczas retuszu</span><span><kbd>Shift</kbd>+<kbd>[</kbd> <kbd>]</kbd></span></div>
+      <div><span>Krycie podczas retuszu</span><span><kbd>1</kbd>…<kbd>9</kbd> <kbd>0</kbd> lub dwie cyfry kolejno, np. 45%</span></div>
+      <div><span>Linia prosta od poprzedniego pociągnięcia</span><span><kbd>Shift</kbd> + kliknięcie</span></div>
+      <div><span>Wymaż z aktywnej warstwy</span><span><kbd>E</kbd> lub przeciągnij prawym przyciskiem</span></div>
+      <div><span>Porównanie / oryginał / wynik</span><span><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></span></div>
+      <div><span>Przełącz oryginał ↔ wynik</span><span><kbd>X</kbd></span></div>
+      <div><span>Przytrzymaj, aby podejrzeć oryginał</span><span><kbd>Z</kbd></span></div>
+      <div><span>Przytrzymaj, aby zobaczyć maskę</span><span><kbd>M</kbd></span></div>
+      <div><span>Powiększenie</span><span>Kółko myszy lub <kbd>Ctrl</kbd>+<kbd>+</kbd> <kbd>-</kbd></span></div>
+      <div><span>Dopasuj do okna / 100%</span><span><kbd>F</kbd> <kbd>0</kbd> · <kbd>Ctrl</kbd>+<kbd>0</kbd> <kbd>1</kbd></span></div>
+      <div><span>Przesuń obraz</span><span>Przytrzymaj <kbd>Spacja</kbd> lub przeciągnij środkowym przyciskiem</span></div>
+      <div><span>Poprzedni / następny obraz</span><span><kbd>←</kbd> <kbd>→</kbd></span></div>
+      <div><span>Zaznacz postać na ilustracji anime (AI)</span><span><kbd>A</kbd></span></div>
+      <div><span>Odwróć maskę ochronną</span><span><kbd>I</kbd> · <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd></span></div>
+      <div><span>Zamknij lasso / usuń ostatni punkt</span><span><kbd>↵</kbd> <kbd>⌫</kbd></span></div>
+      <div><span>Cofnij / ponów</span><span><kbd>Ctrl</kbd>+<kbd>Z</kbd> · <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> / <kbd>Y</kbd></span></div>
+      <div><span>Pobierz / odszum ponownie</span><span><kbd>Ctrl</kbd>+<kbd>S</kbd> · <kbd>Ctrl</kbd>+<kbd>↵</kbd></span></div>
+      <div><span>Dodaj / wklej obraz</span><span><kbd>Ctrl</kbd>+<kbd>O</kbd> · <kbd>Ctrl</kbd>+<kbd>V</kbd></span></div>
     </div>
     <div class="dlg-foot">
-      <span class="note">方法：缩小到预缩比例 → Real-ESRGAN 动漫超分放回原尺寸 → L0 平滑。<a href="https://github.com/CXP-2024/gpt-anime-denoise" target="_blank" rel="noopener">GitHub</a></span>
-      <button class="btn primary" id="helpClose">知道了</button>
+      <span class="note">Aplikacja zmniejsza obraz, przywraca jego rozmiar modelem Real-ESRGAN dla anime, a następnie stosuje wygładzanie L0. <a href="https://github.com/CXP-2024/gpt-anime-denoise" target="_blank" rel="noopener">GitHub</a></span>
+      <button class="btn primary" id="helpClose">Rozumiem</button>
     </div>
   </div>
 </dialog>
 
 <dialog id="quitDlg">
   <div class="dlg" style="width:380px">
-    <h3>结束去噪工具？</h3>
-    <p style="margin:0;color:var(--muted);font-size:13px">已完成的结果都在 outputs 文件夹里。之后要用，再从开始菜单或启动脚本打开。</p>
-    <div class="dlg-foot"><span class="note"></span><button class="btn" id="quitNo">取消</button><button class="btn primary" id="quitYes">结束</button></div>
+    <h3>Zakończyć pracę aplikacji?</h3>
+    <p style="margin:0;color:var(--muted);font-size:13px">Gotowe obrazy znajdziesz w folderze outputs. Aplikację możesz ponownie otworzyć z menu Start lub skryptem startowym.</p>
+    <div class="dlg-foot"><span class="note"></span><button class="btn" id="quitNo">Anuluj</button><button class="btn primary" id="quitYes">Zakończ</button></div>
   </div>
 </dialog>
 
@@ -562,9 +562,9 @@
 const TOKEN = "__TOKEN__";
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const PRESETS = {
-  gentle: { down: 80, l0: 0.0006, name: "轻柔", hint: "去噪最轻，留住最多细节和淡阴影。" },
-  recommended: { down: 60, l0: 0.001, name: "推荐", hint: "去噪和细节平衡，适合大多数二次元图。" },
-  strong: { down: 45, l0: 0.0018, name: "强力", hint: "纹理去得最干净，淡渐变和细节也损失最多。" },
+  gentle: { down: 80, l0: 0.0006, name: "Łagodne", hint: "Zachowuje najwięcej drobnych detali i subtelnych cieni." },
+  recommended: { down: 60, l0: 0.001, name: "Zalecane", hint: "Równoważy odszumianie i zachowanie detali. Sprawdza się przy większości ilustracji anime." },
+  strong: { down: 45, l0: 0.0018, name: "Mocne", hint: "Najmocniej wygładza faktury, ale może też usunąć delikatne przejścia tonalne i drobne detale." },
 };
 const store = (k, v) => { try { localStorage.setItem("ad." + k, JSON.stringify(v)); } catch {} };
 const recall = (k, d) => { try { const v = JSON.parse(localStorage.getItem("ad." + k)); return v ?? d; } catch { return d; } };
@@ -597,7 +597,7 @@ const MB = n => (n / 2 ** 20).toFixed(n < 10 * 2 ** 20 ? 1 : 0) + " MB";
 async function api(path, opts = {}) {
   const max = (S.info && S.info.max_bytes) || 80 * 2 ** 20, body = opts.body;
   if (body instanceof Blob && body.size > max)  // the server would refuse it anyway: say so without sending 80+ MB
-    throw new Error(`这张图 ${MB(body.size)}，超过工具 ${MB(max)} 的上限，请先压缩或裁小再试`);
+    throw new Error(`Obraz zajmuje ${MB(body.size)}, a limit wynosi ${MB(max)}. Skompresuj lub przytnij obraz i spróbuj ponownie.`);
   let r;
   try {
     r = await fetch(path, { ...opts, headers: { "X-Token": TOKEN, ...(opts.headers || {}) } });
@@ -605,7 +605,7 @@ async function api(path, opts = {}) {
     if (e.name === "AbortError") throw e;
     // "Failed to fetch" means either the tool is gone or the upload broke off: ask the tool which one it is
     const alive = await fetch("/api/info", { cache: "no-store" }).then(x => x.ok, () => false);
-    throw new Error(alive ? "上传中断了，可能是图片太大或网络被打断，请重试" : "连不上去噪工具：它可能已经关掉了，请重新双击「去噪工具」启动，再刷新这个页面");
+    throw new Error(alive ? "Przesyłanie przerwane. Sprawdź rozmiar obrazu i połączenie, a następnie spróbuj ponownie." : "Brak połączenia z aplikacją. Uruchom ją ponownie i odśwież stronę.");
   }
   if (!r.ok) { let m = r.statusText; try { m = (await r.json()).error || m; } catch {} throw new Error(m); }
   return r;
@@ -613,7 +613,7 @@ async function api(path, opts = {}) {
 const shortDev = d => (d || "").replace(/^NVIDIA\s+/, "").replace(/^GeForce\s+/, "");
 fetch("/api/info").then(r => r.json()).then(j => {
   S.info = j;
-  $("#devName").textContent = "本机处理 · " + (j.device === "CPU" ? "CPU" : shortDev(j.device));
+  $("#devName").textContent = "Lokalnie · " + (j.device === "CPU" ? "CPU" : shortDev(j.device));
   $("#devChip").hidden = false;
   if (j.gpu_note) {  // a GPU is there but this torch build can't run on it: say so instead of a raw CUDA error
     $("#devChip").title = j.gpu_note;
@@ -626,7 +626,7 @@ fetch("/api/info").then(r => r.json()).then(j => {
 function toast(msg, kind = "", ms = 4200) {
   const t = document.createElement("div");
   t.className = "toast " + kind;
-  t.innerHTML = "<span></span><button aria-label='关闭'>×</button>";
+  t.innerHTML = "<span></span><button aria-label='Zamknij'>×</button>";
   t.firstChild.textContent = msg;
   t.lastChild.onclick = () => t.remove();
   $("#toasts").appendChild(t);
@@ -639,12 +639,12 @@ $("#quitNo").onclick = () => $("#quitDlg").close();
 $("#quitYes").onclick = async () => {
   $("#quitDlg").close();
   try { await api("/api/quit", { method: "POST" }); } catch {}
-  const d = document.createElement("div"); d.className = "ended"; d.textContent = "去噪工具已结束，可以关闭这个页面了。"; document.body.appendChild(d);
+  const d = document.createElement("div"); d.className = "ended"; d.textContent = "Aplikacja zakończyła pracę. Możesz zamknąć tę kartę."; document.body.appendChild(d);
 };
 for (const d of $$("dialog")) d.addEventListener("click", e => { if (e.target === d) d.close(); });
 
 /* ---------------- theme ---------------- */
-const THEMES = [["system", "跟随系统", "#i-auto"], ["light", "浅色", "#i-sun"], ["dark", "深色", "#i-moon"]];
+const THEMES = [["system", "Systemowy", "#i-auto"], ["light", "Jasny", "#i-sun"], ["dark", "Ciemny", "#i-moon"]];
 let theme = recall("theme", "system");
 function applyTheme() {
   const t = THEMES.find(x => x[0] === theme) || THEMES[0];
@@ -673,7 +673,7 @@ addEventListener("paste", e => {
 });
 
 function loadImg(url) {
-  return new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(new Error("读不出这张图")); im.src = url; });
+  return new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(new Error("Nie udało się odczytać obrazu")); im.src = url; });
 }
 function makeThumb(img) {
   const c = mk(), k = 128 / Math.max(img.naturalWidth, img.naturalHeight);
@@ -690,13 +690,13 @@ function pasteStamp(d = new Date()) {
 function sizeNote(name, w, h) {
   const px = w * h, lim = (S.info && S.info.pixels) || { recommend: 1e7, warn: 2.5e7 }, mp = Math.round(px / 1e4);
   if (px > lim.warn)
-    toast(`${name}：${w}×${h}，约 ${mp} 万像素，图很大。照常处理，但可能要几分钟（显存不够时一部分会改用 CPU），网页也会变卡；推荐先缩小到 ${lim.recommend / 1e4} 万像素以内（长边 3000–4000 左右）再处理，效果通常也更好`, "err", 12000);
+    toast(`${name} (${w}×${h}, ok. ${(mp / 100).toLocaleString("pl-PL")} MP). Przetwarzanie może potrwać kilka minut. Przy braku pamięci GPU część pracy przejmie CPU, a podgląd może działać wolniej. Zalecamy do ${lim.recommend / 1e6} MP (dłuższy bok ok. 3000–4000 px).`, "err", 12000);
   else if (px > lim.recommend)
-    toast(`${name}：${w}×${h}，约 ${mp} 万像素，比推荐的 ${lim.recommend / 1e4} 万像素大，处理会慢一些。照常处理；图是放大过的话，先缩回原始尺寸效果更好`, "", 8000);
+    toast(`${name} (${w}×${h}, ok. ${(mp / 100).toLocaleString("pl-PL")} MP) przekracza zalecane ${lim.recommend / 1e6} MP. Odszumianie potrwa dłużej. Jeśli obraz był powiększany, najlepszy wynik zwykle daje oryginalny rozmiar.`, "", 8000);
 }
 async function addFiles(list, pasted) {
   const files = [...list].filter(f => /^image\//.test(f.type) || /\.(png|jpe?g|jfif|webp|bmp|gif|tiff?|avif|tga)$/i.test(f.name));
-  if (!files.length) return toast("没有可用的图片（PNG / JPEG / WebP / BMP / GIF / TIFF / AVIF）", "err");
+  if (!files.length) return toast("Wybierz obraz w formacie PNG, JPEG, WebP, BMP, GIF, TIFF lub AVIF.", "err");
   const stamp = pasteStamp();
   let first = null;
   for (const f of files) {
@@ -707,11 +707,11 @@ async function addFiles(list, pasted) {
       const r = await api("/api/convert", { method: "POST", body: f });
       blob = await r.blob(); hasAlpha = r.headers.get("X-Alpha") === "1";
       url = URL.createObjectURL(blob); img = await loadImg(url);
-    } catch (e) { if (url) URL.revokeObjectURL(url); toast(`${f.name || "图片"}：${e.message}`, "err", 6000); continue; }
+    } catch (e) { if (url) URL.revokeObjectURL(url); toast(`${f.name || "Obraz"} — ${e.message}`, "err", 6000); continue; }
     const w = img.naturalWidth, h = img.naturalHeight;
-    sizeNote(f.name || "粘贴的图片", w, h);
+    sizeNote(f.name || "Wklejony obraz", w, h);
     const id = nextId++;
-    const name = pasted || !f.name || f.name === "image.png" ? `粘贴的图片-${stamp}-${id}.png` : f.name;
+    const name = pasted || !f.name || f.name === "image.png" ? `wklejony-obraz-${stamp}-${id}.png` : f.name;
     const mask = mk(); mask.width = w; mask.height = h;
     { const mc = mask.getContext("2d", { willReadFrequently: true }); mc.fillStyle = "#000"; mc.fillRect(0, 0, w, h); }
     const it = { id, file: blob, hasAlpha, name, stem: name.replace(/\.[^.]+$/, ""), w, h, srcURL: url, srcImg: img, thumb: makeThumb(img),
@@ -771,13 +771,13 @@ function startProgress(it, t0) {
     it.elapsedLive = s;
     if (S.cur === it) {
       $("#prog").hidden = s < 0.3;
-      $("#progTime").textContent = s.toFixed(1) + " 秒";
+      $("#progTime").textContent = s.toFixed(1) + " s";
       if (s > 0.3) { try { const p = await (await fetch("/api/progress")).json(); if (p.stage) $("#progText").textContent = p.stage; } catch {} }
       syncStatus();
     } else $("#prog").hidden = true;
   }, 150);
 }
-function stopProgress() { clearInterval(progTimer); $("#prog").hidden = true; $("#progText").textContent = "去噪中"; }
+function stopProgress() { clearInterval(progTimer); $("#prog").hidden = true; $("#progText").textContent = "Odszumianie"; }
 async function runItem(it) {
   const p = { ...it.params };
   it.runParams = p;
@@ -799,7 +799,7 @@ async function runItem(it) {
     it.status = "done";
     if (S.cur === it) composite();
     scheduleSave(it, 0);
-    if (!S.toldBrush) { S.toldBrush = true; store("toldBrush", true); toast("去噪完成。若有细节被抹掉，可以用「保护笔刷」把它涂回来。", "", 6500); }
+    if (!S.toldBrush) { S.toldBrush = true; store("toldBrush", true); toast("Odszumianie zakończone. Pędzlem ochronnym możesz przywrócić utracone detale.", "", 6500); }
   } catch (e) {
     if (e.name === "AbortError" || it.ctrl.signal.aborted) {
       it.status = it.result ? "done" : "queued";  // stopped on purpose: no error, the re-run follows
@@ -925,7 +925,7 @@ function finalBlob(it) {
 function scheduleSave(it, delay = 700) {
   if (!it.result) return;
   clearTimeout(it.saveTimer);
-  if (it === S.cur) $("#bSaved").textContent = "保存中…";
+  if (it === S.cur) $("#bSaved").textContent = "Zapisywanie…";
   it.saveTimer = setTimeout(() => saveItem(it), delay);
 }
 async function saveItem(it) {
@@ -935,8 +935,8 @@ async function saveItem(it) {
     const blob = await finalBlob(it);
     const j = await (await api(`/api/save?name=${encodeURIComponent(name)}`, { method: "POST", body: blob })).json();
     it.saved = j.file;
-  } catch (e) { it.saved = ""; toast("自动保存失败：" + e.message, "err"); }
-  if (it === S.cur) { $("#bSaved").textContent = it.saved ? "已保存" : ""; syncPanel(); }
+  } catch (e) { it.saved = ""; toast("Nie udało się zapisać obrazu. " + e.message, "err"); }
+  if (it === S.cur) { $("#bSaved").textContent = it.saved ? "Zapisano" : ""; syncPanel(); }
 }
 async function download() {
   const it = S.cur;
@@ -957,12 +957,12 @@ function paintRange(el) { el.style.setProperty("--p", ((el.value - el.min) / (el
 function syncParams() {
   const p = S.cur ? S.cur.params : S.params, key = presetOf(p);
   for (const b of $$("[data-preset]")) b.setAttribute("aria-checked", b.dataset.preset === key);
-  $("#paramPill").textContent = "自定义";
+  $("#paramPill").textContent = "Własne";
   $("#paramPill").className = "pill accent";
   $("#paramPill").hidden = !!key;
-  $("#presetHint").textContent = key ? PRESETS[key].hint : "自定义参数：用下面的滑条微调，松手就重新去噪。";
+  $("#presetHint").textContent = key ? PRESETS[key].hint : "Dostosuj parametry suwakami. Puszczenie suwaka uruchomi odszumianie ponownie.";
   $("#down").value = p.down; $("#l0").value = p.l0;
-  $("#downOut").textContent = p.down + "%"; $("#l0Out").textContent = fmtL0(p.l0);
+  $("#downOut").textContent = p.down + "%"; $("#l0Out").textContent = fmtL0(p.l0).replace(".", ",");
   paintRange($("#down")); paintRange($("#l0"));
 }
 function setParams(p, run = true) {
@@ -975,7 +975,7 @@ $$("[data-preset]").forEach(b => b.onclick = () => setParams(PRESETS[b.dataset.p
 for (const id of ["down", "l0"]) {
   $("#" + id).addEventListener("input", e => {
     const v = +e.target.value;
-    if (id === "down") $("#downOut").textContent = v + "%"; else $("#l0Out").textContent = fmtL0(v);
+    if (id === "down") $("#downOut").textContent = v + "%"; else $("#l0Out").textContent = fmtL0(v).replace(".", ",");
     paintRange(e.target);
   });
   $("#" + id).addEventListener("change", () => setParams({ down: +$("#down").value, l0: +$("#l0").value }));
@@ -987,14 +987,14 @@ function syncStatus() {
   if (!it) { el.hidden = true; return; }
   el.hidden = false;
   let cls = "", txt = "";
-  if (it.status === "running") { cls = "run"; txt = `去噪中 · ${(it.elapsedLive || 0).toFixed(1)} 秒`; }
-  else if (it.status === "queued") { txt = `排队中（前面还有 ${Math.max(0, S.queue.indexOf(it)) + (S.running ? 1 : 0)} 张）`; }
-  else if (it.status === "error") { cls = "err"; txt = "出错：" + it.err; }
+  if (it.status === "running") { cls = "run"; txt = `Odszumianie · ${(it.elapsedLive || 0).toFixed(1)} s`; }
+  else if (it.status === "queued") { txt = `W kolejce · liczba obrazów przed tym: ${Math.max(0, S.queue.indexOf(it)) + (S.running ? 1 : 0)}`; }
+  else if (it.status === "error") { cls = "err"; txt = "Błąd: " + it.err; }
   else if (it.result) {
     cls = "ok";
     const r = it.result;
-    txt = `已完成 · ${r.elapsed.toFixed(1)} 秒${r.cached ? " · 复用超分结果" : ""}`;
-    if (!same(it.params, r.params)) { cls = "run"; txt = "参数已改，等待重新去噪…"; }
+    txt = `Gotowe · ${r.elapsed.toFixed(1)} s${r.cached ? " · użyto zapisanego wyniku skalowania" : ""}`;
+    if (!same(it.params, r.params)) { cls = "run"; txt = "Zmieniono parametry. Oczekiwanie na ponowne odszumianie…"; }
   }
   el.className = "status " + cls;
   $("#fStatusText").textContent = txt;
@@ -1003,8 +1003,8 @@ function syncPanel() {
   const it = S.cur;
   $("#fThumb").hidden = !it; $("#fThumbBlank").hidden = !!it;
   if (it) { $("#fThumb").src = it.thumb; $("#fName").textContent = it.name; $("#fName").title = it.name; }
-  else { $("#fName").textContent = "还没有图片"; }
-  $("#fDims").textContent = it ? `${it.w} × ${it.h}${it.hasAlpha ? " · 透明背景" : ""}` : "拖进窗口，或按 Ctrl+O 选择";
+  else { $("#fName").textContent = "Brak obrazu"; }
+  $("#fDims").textContent = it ? `${it.w} × ${it.h}${it.hasAlpha ? " · przezroczyste tło" : ""}` : "Przeciągnij obraz do okna lub naciśnij Ctrl+O";
   syncStatus();
   syncParams();
   const ready = !!(it && it.result);
@@ -1016,38 +1016,38 @@ function syncPanel() {
   const inBrush = S.brushMode && !inLasso && !inPaint;
   $("#paintBtn").disabled = !it;
   $("#paintBtn").classList.toggle("on", inPaint);
-  $("#paintBtnText").textContent = inPaint ? "完成上色" : "上色笔";
+  $("#paintBtnText").textContent = inPaint ? "Zakończ retusz" : "Pędzel do retuszu";
   const painted = !!(it && it.hasPaint);
-  $("#paintPill").textContent = painted ? "使用中" : "未使用";
+  $("#paintPill").textContent = painted ? "Aktywny" : "Wyłączony";
   $("#paintPill").className = "pill" + (painted ? " accent" : "");
   $("#paintSum").hidden = !painted;
   $("#brushBtn").classList.toggle("on", inBrush);
-  $("#brushBtnText").textContent = inBrush ? "完成涂抹" : "保护笔刷";
+  $("#brushBtnText").textContent = inBrush ? "Zakończ ochronę" : "Pędzel ochronny";
   $("#brushKbd").textContent = "B";
   const masked = !!(it && it.hasMask);
-  $("#protectPill").textContent = masked ? "使用中" : "未使用";
+  $("#protectPill").textContent = masked ? "Aktywna" : "Wyłączona";
   $("#protectPill").className = "pill" + (masked ? " accent" : "");
   $("#protectSum").hidden = !masked;
-  if (masked) $("#protectSumText").textContent = `已涂保护区 · 新笔画 ${S.mix}% · 柔边 ${it.feather} px`;
+  if (masked) $("#protectSumText").textContent = `Maska ochronna · udział oryginału w nowym pociągnięciu ${S.mix}% · zmiękczenie ${it.feather} px`;
   const fn = $("#footNote");
   fn.textContent = "";
   if (it && it.saved) {
-    fn.append("已自动保存：");
+    fn.append("Zapisano automatycznie w pliku ");
     const b = document.createElement("span"); b.className = "flink"; b.tabIndex = 0; b.setAttribute("role", "button");
-    b.textContent = it.saved; b.title = "在文件夹中显示"; b.onclick = () => reveal(it.saved);
+    b.textContent = it.saved; b.title = "Pokaż w folderze"; b.onclick = () => reveal(it.saved);
     b.onkeydown = e => { if (e.key === "Enter") reveal(it.saved); };
     fn.append(b);
-  } else fn.textContent = "结果会自动保存到 outputs 文件夹";
+  } else fn.textContent = "Wyniki zapisują się automatycznie w folderze outputs";
   $("#bUndo").disabled = !(it && it.undo.length);
   $("#bRedo").disabled = !(it && it.redo.length);
   $("#bClear").disabled = S.layer === "paint" ? !painted : !masked;
   $("#lassoBtn").disabled = !it;
   $("#lassoBtn").classList.toggle("on", inLasso);
-  $("#lassoBtnText").textContent = inLasso ? "完成套索" : "磁性套索";
+  $("#lassoBtnText").textContent = inLasso ? "Zakończ lasso" : "Lasso magnetyczne";
   $("#invertBtn").disabled = $("#bInvert").disabled = !masked;
   $("#autoSelBtn").disabled = $("#bAuto").disabled = !it || !!it.segBusy;
-  $("#autoSelText").textContent = it && it.segBusy ? "正在识别人物…" : "自动选中人物";
-  $("#bSaved").textContent = it && it.saved && S.brushMode ? "已保存" : $("#bSaved").textContent;
+  $("#autoSelText").textContent = it && it.segBusy ? "Wykrywanie postaci…" : "Zaznacz postać";
+  $("#bSaved").textContent = it && it.saved && S.brushMode ? "Zapisano" : $("#bSaved").textContent;
 }
 
 /* ---------------- strip ---------------- */
@@ -1061,19 +1061,19 @@ function renderStrip() {
     const img = document.createElement("img"); img.src = it.thumb; img.alt = it.name; d.appendChild(img);
     const b = document.createElement("span"); b.className = "sbadge";
     if (it.status === "running") { b.classList.add("run"); b.innerHTML = '<span class="spin"></span>'; }
-    else if (it.status === "queued") { b.classList.add("wait"); b.textContent = S.queue.indexOf(it) + 1; b.title = "排队中"; }
+    else if (it.status === "queued") { b.classList.add("wait"); b.textContent = S.queue.indexOf(it) + 1; b.title = "W kolejce"; }
     else if (it.status === "error") { b.classList.add("err"); b.textContent = "!"; b.title = it.err; }
     else if (it.result) { b.classList.add("ok"); b.textContent = "✓"; }
     if (b.className !== "sbadge") d.appendChild(b);
-    if (it.hasMask) { const m = document.createElement("span"); m.className = "sbadge mask"; m.title = "已涂保护区"; m.innerHTML = '<svg class="i" style="width:11px;height:11px"><use href="#i-shield"/></svg>'; d.appendChild(m); }
-    const x = document.createElement("button"); x.className = "sdel"; x.textContent = "×"; x.title = "移除";
+    if (it.hasMask) { const m = document.createElement("span"); m.className = "sbadge mask"; m.title = "Obraz z maską ochronną"; m.innerHTML = '<svg class="i" style="width:11px;height:11px"><use href="#i-shield"/></svg>'; d.appendChild(m); }
+    const x = document.createElement("button"); x.className = "sdel"; x.textContent = "×"; x.title = "Usuń";
     x.onclick = e => { e.stopPropagation(); removeItem(it); };
     d.appendChild(x);
     d.onclick = () => select(it);
     box.appendChild(d);
   }
   const done = S.items.filter(i => i.result).length;
-  $("#stripNote").textContent = S.items.length > 1 ? `${done} / ${S.items.length} 张完成` : "";
+  $("#stripNote").textContent = S.items.length > 1 ? `Gotowe: ${done} / ${S.items.length}` : "";
 }
 function select(it) {
   if (S.cur === it) return;
@@ -1143,10 +1143,10 @@ function render() {
   $("#div").style.left = S.split * 100 + "%";
   $("#knob").setAttribute("aria-valuenow", Math.round(S.split * 100));
   $("#tagL").hidden = m === "after"; $("#tagR").hidden = m === "before";
-  const waiting = it.status === "running" ? " · 去噪中" : it.status === "queued" ? " · 排队中" : "";
-  const flipHint = hasOut && m !== "cmp" && !S.peekOrig ? " · X 切换" : "";
-  $("#tagL").textContent = leftDen ? "未保护结果" : "原图" + (hasOut ? flipHint : waiting);
-  $("#tagR").textContent = (it.hasMask ? "结果 · 含保护" : "结果") + flipHint;
+  const waiting = it.status === "running" ? " · odszumianie" : it.status === "queued" ? " · w kolejce" : "";
+  const flipHint = hasOut && m !== "cmp" && !S.peekOrig ? " · X przełącza widok" : "";
+  $("#tagL").textContent = leftDen ? "Bez ochrony" : "Oryginał" + (hasOut ? flipHint : waiting);
+  $("#tagR").textContent = (it.hasMask ? "Wynik z ochroną" : "Wynik") + flipHint;
   const showAll = S.peekMask || S.flashAll || (S.brushMode && S.eyeMode === "always") || (S.painting && strokeTool === "erase");
   const showStroke = !showAll && (S.painting || S.flash) && strokeTool === "brush";
   const tintWant = showAll ? "all" : showStroke ? "stroke" : null;
@@ -1155,7 +1155,7 @@ function render() {
   $("#Lm").classList.toggle("show", showMask);
   $("#baseSeg").hidden = !(hasOut && it.hasMask && m === "cmp");
   for (const b of $$("#baseSeg button")) b.classList.toggle("on", b.dataset.b === S.base);
-  $("#viewHint").textContent = !hasOut ? "还没去噪完，先显示原图" : m === "cmp" ? `左：${leftDen ? "未保护结果" : "原图"}　右：${it.hasMask ? "结果（含保护）" : "结果"}` : m === "before" ? "原图" : "结果 · 就是下载的那张";
+  $("#viewHint").textContent = !hasOut ? "Trwa odszumianie. Na razie widzisz oryginał." : m === "cmp" ? `Po lewej: ${leftDen ? "bez ochrony" : "oryginał"} · Po prawej: ${it.hasMask ? "wynik z ochroną" : "wynik"}` : m === "before" ? "Oryginał" : "Wynik do pobrania";
   lassoDraw();
 }
 $$("#viewSeg button").forEach(b => b.onclick = () => { S.view = b.dataset.v; render(); });
@@ -1221,7 +1221,7 @@ function syncBrushUI() {
   const always = S.eyeMode === "always";
   $("#bEye").classList.toggle("on", always);
   $("#bEyeIcon").setAttribute("href", always ? "#i-eye" : "#i-eye-auto");
-  $("#bEye").title = always ? "一直显示涂抹范围（点击改成涂完自动隐藏）；按住 M 看全部涂抹" : "涂完自动隐藏范围（点击改成一直显示）；按住 M 看全部涂抹";
+  $("#bEye").title = always ? "Maska jest stale widoczna. Kliknij, aby ukrywać ją po pociągnięciu. Przytrzymaj M, aby podejrzeć całą maskę." : "Maska znika po pociągnięciu. Kliknij, aby pokazywać ją stale. Przytrzymaj M, aby zobaczyć całą maskę.";
   $("#brushCur").classList.toggle("erase", S.tool === "erase");
   const lasso = S.tool === "lasso", paint = S.layer === "paint", P = S.P;
   // the lasso fills an outline, so brush size does not apply: grey it out but keep its place, so the tool buttons don't move
@@ -1235,17 +1235,17 @@ function syncBrushUI() {
   for (const id of ["#pSize", "#pHard", "#pOpac"]) paintRange($(id));
   $("#pPixel").classList.toggle("on", P.pixel);
   $("#pHardField").classList.toggle("off", P.pixel); $("#pHard").disabled = P.pixel;  // a pixel pen is always hard
-  $("#eraseBtn").title = paint ? "橡皮（E，或右键拖动）：擦掉上的颜色" : "橡皮（E，或右键拖动）：擦掉保护区";
-  $("#bClear").title = paint ? "清除全部颜色（可撤销）" : "清除全部保护区（可撤销）";
-  $("#bDone").title = lasso ? "完成套索（L）：没闭合的选框会自动闭合并填好；Esc 放弃选框"
-    : paint ? "完成上色（P 或 Esc）" : "完成涂抹（B 或 Esc）";
+  $("#eraseBtn").title = paint ? "Gumka usuwa retusz (E lub przeciągnięcie prawym przyciskiem)" : "Gumka usuwa ochronę (E lub przeciągnięcie prawym przyciskiem)";
+  $("#bClear").title = paint ? "Wyczyść cały retusz (można cofnąć)" : "Wyczyść całą maskę ochronną (można cofnąć)";
+  $("#bDone").title = lasso ? "Zakończ lasso (L), aby domknąć i wypełnić zaznaczenie. Esc je anuluje."
+    : paint ? "Zakończ retusz (P lub Esc)" : "Zakończ malowanie maski (B lub Esc)";
   $("#brushTip").textContent = lasso
-    ? "沿轮廓移动自动吸附 · 单击加锚点 · 回起点单击 / 双击 / 回车闭合 · Alt 或右键闭合 = 减去 · ⌫ 删锚点 · L / 完成 = 闭合并退出 · Esc 放弃"
+    ? "Prowadź lasso wzdłuż konturu. Klikaj, aby dodawać punkty. Zamknij zaznaczenie kliknięciem w początek, dwuklikiem lub Enterem. Alt lub prawy przycisk przy zamykaniu odejmuje obszar. ⌫ usuwa punkt, L kończy, Esc anuluje."
     : paint && S.tool === "erase"
-      ? "擦掉上的颜色 · [ ] 大小 · Shift+[ ] 软硬 · 数字键 力度 · Shift+单击画直线 · P 回到上色笔"
+      ? "Przeciągnij, aby wymazać retusz. [ i ] zmieniają rozmiar, z Shift zmieniają twardość. Cyfry ustawiają siłę. Shift + kliknięcie rysuje prostą. P przywraca pędzel."
       : paint
-        ? "拖动上色 · 按住 Alt / Ctrl 单击取色 · Shift+单击画直线 · [ ] 大小 · Shift+[ ] 软硬 · 数字键 不透明度 · 右键拖动擦色"
-        : "涂到的地方混回原图 · 右键拖动擦除 · Shift+单击画直线 · 按住空格：拖动画面 / 滚轮调笔刷大小 · 按住 M 看全部涂抹";
+        ? "Przeciągnij, aby malować. Alt lub Ctrl + kliknięcie pobiera kolor. Shift + kliknięcie rysuje prostą. [ i ] zmieniają rozmiar, z Shift zmieniają twardość. Cyfry ustawiają krycie. Prawy przycisk wymazuje kolor."
+        : "Maluj, aby przywrócić oryginał. Prawy przycisk wymazuje. Shift + kliknięcie rysuje prostą. Przytrzymaj spację, aby przesuwać obraz lub zmieniać rozmiar pędzla kółkiem myszy. Przytrzymaj M, aby zobaczyć maskę.";
   $("#lassoBtn").classList.toggle("on", S.brushMode && lasso);
 }
 // B / L select the protect layer, P the colour layer; E (the eraser) keeps whichever layer was in use
@@ -1262,7 +1262,7 @@ function setBrushMode(on, tool) {
   if (!on || S.tool !== "lasso") lassoFinish();
   if (!on) S.pickHeld = false;
   $("#brushbar").hidden = !on; $("#brushTip").hidden = !on;
-  if (on) { $("#bSaved").textContent = S.cur?.saved ? "已保存" : ""; }
+  if (on) { $("#bSaved").textContent = S.cur?.saved ? "Zapisano" : ""; }
   syncBrushUI(); syncPanel(); render(); updateCursor();
 }
 $("#brushBtn").onclick = () => S.brushMode && S.layer === "mask" && S.tool !== "lasso" ? setBrushMode(false)
@@ -1274,7 +1274,7 @@ $("#lassoBtn").onclick = () => S.brushMode && S.tool === "lasso" ? setBrushMode(
 $("#invertBtn").onclick = $("#bInvert").onclick = () => invertMask();
 $("#bEye").onclick = () => {
   S.eyeMode = S.eyeMode === "always" ? "auto" : "always"; store("eyeMode", S.eyeMode);
-  toast(S.eyeMode === "always" ? "涂抹范围：一直显示" : "涂抹范围：涂完自动隐藏（按住 M 看全部）", "", 2200);
+  toast(S.eyeMode === "always" ? "Maska jest stale widoczna" : "Maska znika po pociągnięciu. Przytrzymaj M, aby ją podejrzeć.", "", 2200);
   syncBrushUI(); render();
 };
 $("#bSize").addEventListener("input", e => { S.brush = +e.target.value; syncBrushUI(); updateCursor(); });
@@ -1302,7 +1302,7 @@ function clearMask() {
   if (!it || !it.hasMask) return;
   pushUndo(it); { const c = g2(it.mask, true); c.fillStyle = "#000"; c.fillRect(0, 0, it.w, it.h); } it.hasMask = false;
   composite(); scheduleSave(it); syncPanel(); renderStrip();
-  toast("已清除保护区（Ctrl+Z 可撤销）");
+  toast("Wyczyszczono maskę ochronną (Ctrl+Z cofa zmianę)");
 }
 $("#bClear").onclick = () => S.layer === "paint" ? clearPaint() : clearMask();
 $("#clearMask").onclick = clearMask;
@@ -1356,7 +1356,7 @@ function invertMask() {
   const it = S.cur;
   if (!it) return;
   lassoFinish();  // an outline still open is what the user means to invert
-  if (!it.hasMask) return toast("还没有保护区：先用磁性套索圈住人物（或用笔刷涂），再反选", "", 3800);
+  if (!it.hasMask) return toast("Najpierw zaznacz obszar lassem lub pędzlem ochronnym, a następnie odwróć maskę.", "", 3800);
   const c = g2(it.mask, true), im = c.getImageData(0, 0, it.w, it.h), d = im.data;
   let max = 0;
   for (let i = 0; i < d.length; i += 4) if (d[i] > max) max = d[i];
@@ -1366,24 +1366,24 @@ function invertMask() {
   it.hasMask = hasPixels(it);
   composite(); scheduleSave(it); syncPanel(); renderStrip();
   flashAll(1200);
-  toast(it.hasMask ? "已反选：原来去噪的地方改为保持原图，原来保持原图的地方改为去噪（Ctrl+Z 可撤销）" : "反选后没有保护区了（整张都已保护时反选 = 整张去噪）", "", 4200);
+  toast(it.hasMask ? "Odwrócono maskę. Obszary wcześniej chronione będą odszumiane i odwrotnie. Ctrl+Z cofa zmianę." : "Po odwróceniu maska jest pusta. Odszumianie obejmie cały obraz.", "", 4200);
 }
 
 /* ---------------- auto-select the character ---------------- */
 // SkyTNT anime-segmentation on the server returns a grey map (white = character). It is added to the protected area
-// at the current "恢复原图" strength, keeping what was already painted (lighten), so it combines with brush and lasso.
+// at the current "Udział oryginału" strength, keeping what was already painted (lighten), so it combines with brush and lasso.
 async function autoSelect() {
   const it = S.cur;
   if (!it || it.segBusy) return;
   lassoFinish();
   it.segBusy = true; syncPanel();
-  if (!(S.info && S.info.seg_ready)) toast("第一次使用要下载人物识别模型（约 195 MB，只下载一次），请稍等", "", 6000);
+  if (!(S.info && S.info.seg_ready)) toast("Trwa jednorazowe pobieranie modelu wykrywania postaci (ok. 195 MB).", "", 6000);
   try {
     const r = await api("/api/segment", { method: "POST", body: it.file });
     const share = +r.headers.get("X-Share") || 0;
     const bmp = await createImageBitmap(await r.blob());
     if (S.info) S.info.seg_ready = true;
-    if (share < 0.005) return toast("没有认出人物：自动选中只认二次元风格的人物，写实照片或纯风景请用磁性套索", "err", 6000);
+    if (share < 0.005) return toast("Nie wykryto postaci anime. Na zdjęciu lub ilustracji krajobrazu zaznacz obszar lassem magnetycznym.", "err", 6000);
     const t = mk(); fit2(t, it.w, it.h);
     const tc = g2(t, true); tc.drawImage(bmp, 0, 0, it.w, it.h);
     const p = tc.getImageData(0, 0, it.w, it.h).data;
@@ -1398,9 +1398,9 @@ async function autoSelect() {
     it.hasMask = hasPixels(it);
     composite(); scheduleSave(it); renderStrip();
     flashAll(1500);
-    toast(`已自动选中人物（约占画面 ${Math.round(share * 100)}%），人物保持原图、只给背景去噪。想反过来只给人物去噪：按 I 反选。边缘不准可以用笔刷或橡皮补（Ctrl+Z 可撤销）`, "", 7000);
+    toast(`Zaznaczono postać (ok. ${Math.round(share * 100)}% obrazu). Chroniona jest postać, a odszumiane jest tło. Naciśnij I, aby odszumić samą postać. Krawędzie poprawisz pędzlem lub gumką. Ctrl+Z cofa zmianę.`, "", 7000);
   } catch (err) {
-    toast("自动选中失败：" + err.message, "err", 8000);
+    toast("Nie udało się zaznaczyć postaci. " + err.message, "err", 8000);
   } finally {
     it.segBusy = false; syncPanel();
   }
@@ -1410,7 +1410,7 @@ $("#autoSelBtn").onclick = $("#bAuto").onclick = () => autoSelect();
 /* ---------------- magnetic lasso ---------------- */
 // Live-wire ("intelligent scissors"): the outline from the last anchor to the cursor is the cheapest route over an
 // edge-cost map, so it hugs the strongest nearby contour. Anchors drop automatically as the cursor travels.
-// Closing fills the outline into the protect mask at the current "恢复原图" strength (Alt / right click: subtract).
+// Closing fills the outline into the protect mask at the current "Udział oryginału" strength (Alt / right click: subtract).
 const L = { on: false, it: null, pts: [], anchors: [], live: [], want: null, near: false, raf: 0 };
 function blur3(a, w, h) {
   const t = new Uint16Array(a.length), o = new Uint8Array(a.length);
@@ -1738,7 +1738,7 @@ function clearPaint() {
   pushUndo(it, "paint");
   g2(it.paint, true).clearRect(0, 0, it.w, it.h); it.hasPaint = false;
   drawPaint(); scheduleSave(it); syncPanel(); renderStrip();
-  toast("已清除上的颜色（Ctrl+Z 可撤销）");
+  toast("Wyczyszczono retusz (Ctrl+Z cofa zmianę)");
 }
 // eyedropper: hold Alt (PS, SAI, CSP) or Ctrl (Krita) with the colour brush
 function picking() { return S.brushMode && S.tool === "paint" && S.pickHeld; }
@@ -1788,7 +1788,7 @@ $("#pOpac").addEventListener("input", e => { S.P.opac = +e.target.value; syncBru
 $("#pPixel").onclick = () => { S.P.pixel = !S.P.pixel; syncBrushUI(); updateCursor(); };
 function setHardness(v) {
   S.P.hard = Math.min(100, Math.max(0, v)); syncBrushUI();
-  showTipAt(`硬度 ${S.P.hard}%`, true);
+  showTipAt(`Twardość ${S.P.hard}%`, true);
 }
 let digitAt = 0, digitPrev = "";
 function opacityKey(d) {  // PS: 1-9 = 10-90%, 0 = 100%; two digits typed quickly = that exact percent (4 5 -> 45%)
@@ -1796,7 +1796,7 @@ function opacityKey(d) {  // PS: 1-9 = 10-90%, 0 = 100%; two digits typed quickl
   const v = quick ? Math.max(1, +(digitPrev + d)) : d === "0" ? 100 : +d * 10;
   digitPrev = quick ? "" : d; digitAt = now;
   S.P.opac = v; syncBrushUI();
-  showTipAt(`${S.tool === "erase" ? "力度" : "不透明度"} ${v}%`, true);
+  showTipAt(`${S.tool === "erase" ? "Siła" : "Krycie"} ${v}%`, true);
 }
 
 /* ---------------- pointer ---------------- */

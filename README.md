@@ -1,5 +1,9 @@
 # gpt-anime-denoise
 
+## Translation into Polish
+
+This fork provides a Polish translation of the local Anime Denoise interface, including tooltips, keyboard shortcuts, progress updates and error messages.
+
 去除 GPT 生图（gpt-image-2 / 2.5 / 2.6、ChatGPT、Codex 内置 image_gen）在**二次元 / 番剧画风**图里留下的 **GPT 风味噪点**，包括但不限于鱼鳞状纹理、碎片化细节、碎片化阴影，不重画画面。
 
 Removes the "GPT-flavoured" noise OpenAI's GPT image models leave in anime and TV-anime style images (fish-scale texture, fragmented detail, fragmented shading and the like) without redrawing the picture.

@@ -81,13 +81,13 @@ def model_path(key, folder=MODELS_DIR):
 def manual_hint(key, folder=MODELS_DIR):
     name, url = MODELS[key]
     if url.endswith(".zip"):
-        what = f"下载 {url}，把压缩包里的 {name} 放进"
+        what = f"pobierz {url}, wypakuj {name} i zapisz go w folderze"
     elif url.rsplit("/", 1)[1] != name:
-        what = f"下载 {url}，改名为 {name} 放进"
+        what = f"pobierz {url}, zmień nazwę pliku na {name} i zapisz go w folderze"
     else:
-        what = f"下载 {url} 放进"
-    mirror = f"（打不开可以用镜像 {url.replace('https://huggingface.co', HF_MIRROR)}）" if url.startswith("https://huggingface.co/") else ""
-    return f"可以手动{what} {Path(folder).resolve()} 文件夹{mirror}，再重试。"
+        what = f"pobierz {url} i zapisz plik w folderze"
+    mirror = f" (adres zapasowy: {url.replace('https://huggingface.co', HF_MIRROR)})" if url.startswith("https://huggingface.co/") else ""
+    return f"Aby zainstalować model ręcznie, {what} {Path(folder).resolve()}{mirror}. Następnie spróbuj ponownie."
 
 
 def fetch(key, folder=MODELS_DIR):
@@ -100,8 +100,8 @@ def fetch(key, folder=MODELS_DIR):
                 for block in iter(lambda: f.read(1 << 22), b""):
                     h.update(block)
             if h.hexdigest() != SHA256[name]:
-                raise DownloadError(f"{found} 不是正确的模型文件（SHA-256 不符，可能没下载完整或下错了文件）。"
-                                    f"请删掉它重试；{manual_hint(key, folder)}")
+                raise DownloadError(f"Plik {found} ma nieprawidłową sumę SHA-256. Pobieranie mogło zostać przerwane lub wybrano niewłaściwy plik. "
+                                    f"Usuń ten plik i spróbuj ponownie. {manual_hint(key, folder)}")
             _verified.add(found)
         return found
     folder = Path(folder)
@@ -123,13 +123,13 @@ def fetch(key, folder=MODELS_DIR):
             errors.append(f"{u.split('/')[2]}：{e}")
             continue
         if hashlib.sha256(data).hexdigest() != SHA256[name]:
-            errors.append(f"{u.split('/')[2]}：下载的文件校验不符（不完整或被替换），没有保存")
+            errors.append(f"{u.split('/')[2]} — niezgodna suma kontrolna. Plik nie został zapisany.")
             continue
         tmp = folder / (name + ".part")
         tmp.write_bytes(data)
         tmp.replace(folder / name)
         return folder / name
-    raise DownloadError(f"模型 {name} 下载失败（{'；'.join(errors)}）。{manual_hint(key, folder)}")
+    raise DownloadError(f"Nie udało się pobrać modelu {name} ({', '.join(errors)}). {manual_hint(key, folder)}")
 
 
 def load_model(key, folder, device):
@@ -152,8 +152,8 @@ def default_device():
             (torch.ones(1, device="cuda") + 1).item()
             return "cuda"
         except Exception:
-            GPU_NOTE = (f"已安装的 PyTorch 不支持这张显卡（{torch.cuda.get_device_name(0)}），先用 CPU 运行；"
-                        "重新运行 setup_env.py 可以换成支持它的版本。")
+            GPU_NOTE = (f"Zainstalowana wersja PyTorch nie obsługuje karty {torch.cuda.get_device_name(0)}. Przetwarzanie odbywa się na CPU. "
+                        "Uruchom ponownie setup_env.py, aby zainstalować zgodną wersję.")
             print(GPU_NOTE, file=sys.stderr, flush=True)
     if getattr(torch.backends, "mps", None) and torch.backends.mps.is_available():
         return "mps"

@@ -93,7 +93,7 @@ def stage(text):
 
 def get_model(key):
     if key not in models:
-        stage("首次使用：加载模型（第一次会自动下载约 18 MB）")
+        stage("Ładowanie modelu. Pierwsze uruchomienie wymaga pobrania ok. 18 MB.")
         # a failed download raises dn.DownloadError, whose message names the URL and the folder for a manual copy
         models[key] = dn.load_model(key, MODELS_DIR, DEVICE)
     return models[key]
@@ -103,7 +103,7 @@ def get_segmenter():
     """The anime character segmenter, downloaded (~195 MB, SHA-256 checked) the first time it is asked for."""
     if "animeseg" not in models:
         import animeseg
-        stage("首次使用：下载人物识别模型（约 195 MB，只下载一次）")
+        stage("Pobieranie modelu wykrywania postaci (jednorazowo, ok. 195 MB)")
         models["animeseg"] = animeseg.load(dn.fetch("animeseg", MODELS_DIR), DEVICE)
     return models["animeseg"]
 
@@ -116,7 +116,7 @@ def segment(data):
         progress.update(busy=True, started=time.time(), job="")
         try:
             net = get_segmenter()
-            stage("识别人物")
+            stage("Wykrywanie postaci")
             m = animeseg.character_mask(net, dn.to_arr(src).astype("float32"), DEVICE)
         finally:
             progress.update(busy=False, stage="", job="")
@@ -133,17 +133,17 @@ def decode(data):
     try:
         with Image.open(io.BytesIO(data)) as im:
             if getattr(im, "is_animated", False):
-                raise ValueError("请使用静态图片；动图请先导出要处理的那一帧")
+                raise ValueError("Wybierz obraz statyczny. W przypadku animacji wyeksportuj wybraną klatkę.")
             if im.width * im.height > MAX_PIXELS:
-                raise ValueError(f"图片太大（{im.width}×{im.height}，{im.width * im.height / 1e4:.0f} 万像素），"
-                                 "超过 1 亿像素，浏览器无法显示和编辑，请先缩小")
+                raise ValueError(f"Obraz o wymiarach {im.width}×{im.height} ({im.width * im.height / 1e6:.1f} MP) "
+                                 "przekracza limit 100 MP. Zmniejsz obraz przed otwarciem w edytorze.")
             if min(im.size) < 16:
-                raise ValueError("图片至少要 16×16")
+                raise ValueError("Minimalny rozmiar obrazu to 16×16 px.")
         return dn.open_image(io.BytesIO(data))
     except UnidentifiedImageError:
-        raise ValueError("读不出这张图，支持 PNG、JPEG、WebP、BMP、GIF、TIFF、AVIF") from None
+        raise ValueError("Nie udało się odczytać obrazu. Obsługiwane formaty to PNG, JPEG, WebP, BMP, GIF, TIFF i AVIF.") from None
     except Image.DecompressionBombError:
-        raise ValueError("图片太大，超过 1 亿像素，请先缩小") from None
+        raise ValueError("Obraz przekracza limit 100 MP. Zmniejsz go i spróbuj ponownie.") from None
 
 
 def normalize(data):
@@ -171,20 +171,20 @@ def process(data, down, lam, job=""):
             cached = sr is not None
             if cached:
                 sr_cache.move_to_end(key)
-                stage("复用超分结果")
+                stage("Wczytywanie zapisanego wyniku skalowania")
             else:
                 model = get_model("esrgan")
-                stage(f"预缩 {round(down * 100)}% · 动漫超分重建")
+                stage(f"Skala wstępna {round(down * 100)}% · rekonstrukcja detali anime")
                 dn.DOWN = down
                 sr = dn.sr_at(model, src, DEVICE, stop)
                 sr_cache[key] = sr  # kept even if L0 is cancelled next: the re-run will reuse it
                 while len(sr_cache) > SR_CACHE_SIZE:
                     sr_cache.popitem(last=False)
             dn._check(stop)
-            stage("L0 平滑 · 压平细碎纹理")
+            stage("Wygładzanie L0 · usuwanie drobnych zakłóceń")
             out = dn.to_img(dn.l0_smooth(dn.to_arr(sr), lam, device=DEVICE, stop=stop)) if lam > 0 else sr.copy()
             dn._clear(DEVICE)
-            stage("整理结果")
+            stage("Przygotowywanie wyniku")
             elapsed = time.time() - t0
             buf = io.BytesIO()
             dn.save_png(out, buf, alpha, icc, compress_level=1)  # local transfer only: fast encode matters more than size
@@ -284,7 +284,7 @@ class Handler(BaseHTTPRequestHandler):
             n = 0
         if not 0 < n <= limit:
             self._discard()
-            raise ValueError("图片为空" if n <= 0 else f"图片 {n / 2**20:.0f} MB，超过工具 {limit // 2**20} MB 的上限，请先压缩或裁小再试")
+            raise ValueError("Plik obrazu jest pusty" if n <= 0 else f"Obraz zajmuje {n / 2**20:.0f} MB, a limit wynosi {limit // 2**20} MB. Skompresuj lub przytnij obraz.")
         return self.rfile.read(n)
 
     def do_POST(self):
@@ -292,7 +292,7 @@ class Handler(BaseHTTPRequestHandler):
         q = parse_qs(u.query)
         if not self._allowed():
             self._discard()
-            return self._json({"error": "页面已过期，请刷新或重新打开工具"}, 403)
+            return self._json({"error": "Sesja wygasła. Odśwież stronę lub ponownie otwórz aplikację."}, 403)
         try:
             if u.path == "/api/denoise":
                 down = min(max(float(q.get("down", ["0.6"])[0]), 0.1), 1.0)
@@ -322,7 +322,7 @@ class Handler(BaseHTTPRequestHandler):
                 data = self._body()
                 with Image.open(io.BytesIO(data)) as im:
                     if im.format != "PNG":
-                        raise ValueError("只能保存 PNG")
+                        raise ValueError("Można zapisać tylko obraz PNG.")
                 name = safe_name(q.get("name", ["image.png"])[0])
                 OUTPUT.mkdir(parents=True, exist_ok=True)
                 tmp = OUTPUT / (name + ".tmp")
@@ -338,7 +338,7 @@ class Handler(BaseHTTPRequestHandler):
                 self._json({"ok": True})
                 threading.Thread(target=self.server.shutdown, daemon=True).start()
                 return
-            return self._json({"error": "没有这个操作"}, 404)
+            return self._json({"error": "Nieznana operacja"}, 404)
         except ValueError as e:
             return self._json({"error": str(e)}, 400)
         except Exception as e:
