@@ -57,6 +57,12 @@ if __name__ == "__main__":  # check before the slow torch import
         except Exception:
             pass
 
+    # Reuse the libraries loaded by the Windows environment check.
+    if "--check-env" in sys.argv:
+        from setup_env import probe
+        if probe("auto", report_path=False):
+            sys.exit(42)
+
 from PIL import Image, UnidentifiedImageError  # noqa: E402
 
 sys.path.insert(0, str(HERE))
@@ -365,7 +371,7 @@ def main():
             return
         srv = Server(("127.0.0.1", 0), Handler)
     url = f"http://127.0.0.1:{srv.server_port}/"
-    print(f"Anime Denoise running at {url}  ({DEVICE_NAME}, outputs -> {OUTPUT})", flush=True)
+    print(f"Anime Denoise: {url}  ({DEVICE_NAME}, wyniki -> {OUTPUT})", flush=True)
     if "--no-browser" not in sys.argv:
         webbrowser.open(url)
     srv.serve_forever()

@@ -3,8 +3,8 @@
     python setup_env.py                 # detect the graphics card, show the plan, ask, install into .venv
     python setup_env.py --kind cpu      # force a kind: auto / cuda / rocm / mps / cpu
     python setup_env.py --yes           # don't ask
-    python setup_env.py --probe auto    # (去噪工具.bat) can THIS Python run the tool? prints PYEXE=<path> if so
-    pythonw setup_env.py --launch       # (去噪工具.bat) start the web app; show a message box if it fails
+    python setup_env.py --probe auto    # (start.bat) can THIS Python run the tool? prints PYEXE=<path> if so
+    pythonw setup_env.py --launch       # (start.bat) start the web app; show a message box if it fails
 
 What it picks:
 - NVIDIA: the CUDA build of PyTorch. Only the graphics driver is needed, not the CUDA Toolkit, because the wheels
@@ -317,8 +317,8 @@ def gpu_fingerprint(kind):
     return "; ".join(gpu_names())
 
 
-def probe(mode):
-    """Run by 去噪工具.bat in each candidate Python. Prints PYEXE=<this interpreter> when it can run the tool:
+def probe(mode, *, report_path=True):
+    """Run by start.bat in each candidate Python. Prints PYEXE=<this interpreter> when it can run the tool:
     the dependencies import and, in mode "auto" on a computer with an NVIDIA / supported AMD card, torch can run a
     kernel on it (or setup_env.py already found that only the CPU works on this card). Otherwise says why on stderr."""
     me = sys.executable
@@ -352,7 +352,8 @@ def probe(mode):
                 print(f"[跳过] {me}：{problem}", file=sys.stderr)
                 return 1
             # setup_env.py already tried this card and driver and only the CPU works: don't reinstall every time
-    print("PYEXE=" + me, flush=True)
+    if report_path:
+        print("PYEXE=" + me, flush=True)
     return 0
 
 

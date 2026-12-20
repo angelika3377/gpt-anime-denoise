@@ -11,6 +11,16 @@ rem says why it was skipped. DENOISE_PYTHON is always used as given, CPU build o
 setlocal
 set "PYEXE="
 set "PROBE=auto"
+title Anime Denoise
+echo Uruchamianie Anime Denoise. Ladowanie bibliotek i sprawdzanie karty graficznej moze potrwac okolo minuty.
+if defined DENOISE_PYTHON goto discover
+if not exist "%~dp0.venv\Scripts\python.exe" goto discover
+"%~dp0.venv\Scripts\python.exe" -u "%~dp0denoise_app.py" --check-env
+if "%errorlevel%"=="42" goto discover
+if errorlevel 1 goto failed
+exit /b 0
+
+:discover
 call :find
 if defined PYEXE goto launch
 
@@ -62,6 +72,6 @@ exit /b 1
 
 :failed
 echo.
-echo Setup did not finish, see the messages above.
+echo Nie udalo sie uruchomic aplikacji. Sprawdz komunikaty powyzej.
 pause
 exit /b 1

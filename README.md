@@ -4,6 +4,8 @@
 
 This fork provides a Polish translation of the local Anime Denoise interface, including tooltips, keyboard shortcuts, progress updates and error messages.
 
+**Windows:** Kliknij dwukrotnie `start.bat`. Pozostaw okno konsoli otwarte podczas pracy. Jeśli przeglądarka nie otworzy się automatycznie, skopiuj do niej adres wyświetlony w konsoli.
+
 去除 GPT 生图（gpt-image-2 / 2.5 / 2.6、ChatGPT、Codex 内置 image_gen）在**二次元 / 番剧画风**图里留下的 **GPT 风味噪点**，包括但不限于鱼鳞状纹理、碎片化细节、碎片化阴影，不重画画面。
 
 Removes the "GPT-flavoured" noise OpenAI's GPT image models leave in anime and TV-anime style images (fish-scale texture, fragmented detail, fragmented shading and the like) without redrawing the picture.
@@ -88,7 +90,7 @@ QQ 群：**1130507071**，欢迎来做技术交流。群里聊 AI 视频、AI �
 python denoise_app.py      # 自动在浏览器打开 http://127.0.0.1:7865/
 ```
 
-Windows 上也可以双击 `去噪工具.bat`：它依次找环境变量 `DENOISE_PYTHON`、本文件夹的 `.venv`、`py` 启动器和 PATH 里的 Python，用第一个装好了依赖的。电脑有 NVIDIA 显卡或支持的 AMD 显卡时，用不上显卡的 Python（CPU 版 torch、驱动太旧等）会被跳过，免得全局 Python 里的 CPU 版 torch 让你一直跑在 CPU 上；跳过哪个、为什么，窗口里都会写出来。一键安装确认过这张显卡只能用 CPU 时会记下来，之后双击直接用 CPU 版启动，不再反复安装（换了显卡或驱动会重新检查）；`DENOISE_PYTHON` 指定的不受这条限制，确实想用 CPU 版就设它。都没有就在窗口里运行一键安装（见下面「一键安装依赖」），装完自动打开。网页启动失败时会弹窗显示错误和日志位置，不会一闪就没了。图片只在本机处理，不会上传；结果自动存到 `outputs/`（可用环境变量 `ANIME_DENOISE_OUTPUT` 改位置）。
+Windows 上也可以双击 `start.bat`：它依次找环境变量 `DENOISE_PYTHON`、本文件夹的 `.venv`、`py` 启动器和 PATH 里的 Python，用第一个装好了依赖的。电脑有 NVIDIA 显卡或支持的 AMD 显卡时，用不上显卡的 Python（CPU 版 torch、驱动太旧等）会被跳过，免得全局 Python 里的 CPU 版 torch 让你一直跑在 CPU 上；跳过哪个、为什么，窗口里都会写出来。一键安装确认过这张显卡只能用 CPU 时会记下来，之后双击直接用 CPU 版启动，不再反复安装（换了显卡或驱动会重新检查）；`DENOISE_PYTHON` 指定的不受这条限制，确实想用 CPU 版就设它。都没有就在窗口里运行一键安装（见下面「一键安装依赖」），装完自动打开。网页启动失败时会弹窗显示错误和日志位置，不会一闪就没了。图片只在本机处理，不会上传；结果自动存到 `outputs/`（可用环境变量 `ANIME_DENOISE_OUTPUT` 改位置）。
 
 ![GUI 总览](examples/gui_compare.webp)
 
@@ -291,7 +293,7 @@ GPT 出的写实图也有这种细碎纹理，画面细节越多、灯光越复�
 ## 致谢
 
 - [@AkihiM](https://github.com/AkihiM) 在 [PR #1](https://github.com/CXP-2024/gpt-anime-denoise/pull/1) 里做了第一版网页界面。现在网页工具里的强度预设、浮动笔刷工具条、多图队列、处理进度、深色外观、自动保存、保留透明通道和显存不足时分块超分等设计，都借鉴了这个 PR 的思路，感谢。PR 已合并；原版界面保留在 git 历史里，见 [v1.3.0 的 `contrib/akihim-web-gui/`](https://github.com/CXP-2024/gpt-anime-denoise/tree/v1.3.0/contrib/akihim-web-gui)，需要时可以从那里取出来运行。
-- [@juanhanyu](https://github.com/juanhanyu) 在 [PR #2](https://github.com/CXP-2024/gpt-anime-denoise/pull/2) 里加了一键安装依赖（`setup_env.py`，NVIDIA CUDA / AMD ROCm / CPU）和能自动找 Python 的 `去噪工具.bat`，在 [PR #3](https://github.com/CXP-2024/gpt-anime-denoise/pull/3) 里解决了 AMD 显卡上每种新尺寸都要卡约 90 秒的问题，感谢。
+- [@juanhanyu](https://github.com/juanhanyu) 在 [PR #2](https://github.com/CXP-2024/gpt-anime-denoise/pull/2) 里加了一键安装依赖（`setup_env.py`，NVIDIA CUDA / AMD ROCm / CPU）和能自动找 Python 的 `start.bat`，在 [PR #3](https://github.com/CXP-2024/gpt-anime-denoise/pull/3) 里解决了 AMD 显卡上每种新尺寸都要卡约 90 秒的问题，感谢。
 - [@a705876883-arch](https://github.com/a705876883-arch) 在 [PR #4](https://github.com/CXP-2024/gpt-anime-denoise/pull/4) 里给网页工具加了磁性套索和反选，可以只给背景或只给人物去噪，感谢。
 - [@SugarCatCat](https://github.com/SugarCatCat) 在 [PR #5](https://github.com/CXP-2024/gpt-anime-denoise/pull/5) 里加了 Apple Silicon（M 系列 Mac）的 Metal 加速和对应的一键安装，感谢。
 - [@Moemu](https://github.com/Moemu) 在 [PR #6](https://github.com/CXP-2024/gpt-anime-denoise/pull/6) 里让一键安装认得新版 NVIDIA 驱动的 `nvidia-smi`（“CUDA UMD Version”），感谢。

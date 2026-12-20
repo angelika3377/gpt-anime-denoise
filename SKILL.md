@@ -35,7 +35,7 @@ python <skill目录>/denoise.py <图片> --method apisr          # 指定单一�
 python <skill目录>/denoise_app.py      # 自动在浏览器打开 http://127.0.0.1:7865/
 ```
 
-Windows 上也可以双击 `<skill目录>/去噪工具.bat`（还没装依赖时会先运行一键安装）。图片只在本机处理，结果自动存到 `<skill目录>/outputs/`（环境变量 `ANIME_DENOISE_OUTPUT` 可改位置）。用法和快捷键见网页右上角「说明」或 README「图形界面」一节。这些调节要靠人看图判断，agent 负责帮用户启动、说明怎么用。
+Windows 上也可以双击 `<skill目录>/start.bat`（还没装依赖时会先运行一键安装）。图片只在本机处理，结果自动存到 `<skill目录>/outputs/`（环境变量 `ANIME_DENOISE_OUTPUT` 可改位置）。用法和快捷键见网页右上角「说明」或 README「图形界面」一节。这些调节要靠人看图判断，agent 负责帮用户启动、说明怎么用。
 
 ## 交付规则
 
